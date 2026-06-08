@@ -2,8 +2,6 @@
 
 FloatLng 是一个轻量级跨平台悬浮翻译器。它以桌面悬浮窗的形式常驻在屏幕上，用户可以手动输入或粘贴文本，并通过 OpenAI-compatible 云端大模型 API 获取翻译结果。
 
-当前版本是 MVP，重点解决最基础、最稳定的桌面翻译流程：悬浮置顶、手动输入、云端模型翻译、系统托盘隐藏和恢复。
-
 ## 功能
 
 - 跨平台桌面应用：Windows、macOS、Ubuntu/Linux
@@ -297,8 +295,6 @@ Content-Type: application/json
 - 目标语言
 - System Prompt
 - Temperature
-
-当前版本为了 MVP 简化，API Key 存在本地配置文件中；后续可以改为系统 Keychain/Secret Service/Credential Manager。
 
 ## 平台限制
 
