@@ -98,7 +98,15 @@ source "$HOME/.cargo/env"
 npm run tauri:build
 ```
 
-Linux 打包产物通常会生成在：
+Tauri 是跨平台桌面框架，但安装包通常需要在目标系统上构建：
+
+- Linux 包建议在 Linux 上构建
+- Windows 包建议在 Windows 上构建
+- macOS 包必须在 macOS 上构建，尤其是 `.app`、`.dmg`、签名和公证流程
+
+当前项目已经在 Ubuntu/Linux 上完成实际构建和验证。Windows 和 macOS 代码路径是支持的，但仍需要在对应系统上打包和测试。
+
+打包产物通常位于：
 
 ```text
 src-tauri/target/release/bundle/
@@ -112,13 +120,13 @@ src-tauri/target/release/bundle/rpm/FloatLng-0.1.0-1.x86_64.rpm
 src-tauri/target/release/bundle/appimage/FloatLng_0.1.0_amd64.AppImage
 ```
 
-直接可执行文件位于：
+Linux 直接可执行文件位于：
 
 ```text
 src-tauri/target/release/floatlng
 ```
 
-## Ubuntu 安装和启动
+## Ubuntu/Linux 安装和启动
 
 推荐安装 `.deb` 包：
 
@@ -149,6 +157,78 @@ N: 由于文件 ... 无法被用户'_apt'访问，已脱离沙盒并提权为根
 chmod +x ./src-tauri/target/release/bundle/appimage/FloatLng_0.1.0_amd64.AppImage
 ./src-tauri/target/release/bundle/appimage/FloatLng_0.1.0_amd64.AppImage
 ```
+
+## Windows 打包、安装和启动
+
+Windows 需要在 Windows 机器上安装：
+
+- Node.js 20+
+- npm
+- Rust/Cargo
+- Microsoft Visual Studio C++ Build Tools 或 Visual Studio 的 C++ 桌面开发组件
+- WebView2 Runtime，现代 Windows 10/11 通常已经内置或会由安装包处理
+
+在 Windows PowerShell 中运行：
+
+```powershell
+npm install
+npm run tauri:build
+```
+
+常见产物位置：
+
+```text
+src-tauri\target\release\bundle\msi\*.msi
+src-tauri\target\release\bundle\nsis\*.exe
+```
+
+安装方式：
+
+- 双击 `.msi` 或 `.exe` 安装包
+- 安装后从开始菜单搜索 `FloatLng`
+- 或运行安装目录中的 `FloatLng.exe`
+
+Windows 上普通应用窗口通常不会覆盖 FloatLng，但 UAC 弹窗、锁屏、全屏独占游戏等系统级或独占界面仍可能覆盖它。
+
+## macOS 打包、安装和启动
+
+macOS 需要在 macOS 机器上安装：
+
+- Node.js 20+
+- npm
+- Rust/Cargo
+- Xcode Command Line Tools
+
+安装 Xcode Command Line Tools：
+
+```bash
+xcode-select --install
+```
+
+在 macOS 终端运行：
+
+```bash
+npm install
+source "$HOME/.cargo/env"
+npm run tauri:build
+```
+
+常见产物位置：
+
+```text
+src-tauri/target/release/bundle/macos/*.app
+src-tauri/target/release/bundle/dmg/*.dmg
+```
+
+安装方式：
+
+- 双击 `.dmg`
+- 将 `FloatLng.app` 拖到 `Applications` 应用程序目录
+- 从 Launchpad、Finder 的应用程序目录或 Spotlight 搜索 `FloatLng` 启动
+
+如果未做 Apple Developer ID 签名和公证，macOS 首次打开时可能提示来自未知开发者。开发阶段可以在 Finder 中右键应用，选择打开；正式分发应配置签名和公证。
+
+macOS 上置顶窗口通常可用，但全屏 Space、系统权限、锁屏和安全弹窗仍可能影响悬浮显示。
 
 ## 使用方式
 
